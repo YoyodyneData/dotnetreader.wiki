@@ -1,0 +1,3 @@
+Welcome to the dotnetreader wiki!  This is a java application that can be used to parse the XML of a .NET application.  Given the path to a folder, the application will search all files in that folder and all subfolders that contain XML format.  It was originally built to find all SQL commands within the code.  Other functionality will enable this same function to search for any tag specified. 
+When a SQL command is found the fields associated with it are parsed as well.  The results are written to a separate XML file and saved to a specified location.  
+There must be functionality to save the files to a default location so the folder does not have to be specified every time the program is run.
