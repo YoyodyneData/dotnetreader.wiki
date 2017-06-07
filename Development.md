@@ -12,7 +12,7 @@ Each Data Flow Task contains one or more of the following components:
 The component types are identified by the contactInfo attribute of the Component elements.
 
 # objects
-Components are the transformation objects in the data flow.  A Component object in the code consists of the following properties:
+##Components: transformation objects in the data flow.  A Component object in the code consists of the following properties:
 - componentType (OLE DB Source, Lookup, Derived Column, etc.)
 - name: matches the name in the SSIS package
 - Transformations: collection of fields that are transformed within the component.  Used for Lookups, Derived Columns, Unions, etc.
@@ -20,14 +20,24 @@ Components are the transformation objects in the data flow.  A Component object 
 - SourceFields: collection of fields retrieved by the source SQL component
 - TargetFields: collection of output fields retrieved by the Destination OLE DB object.
 
+### SourceField: contains the original database field name and the metadata name of the source field 
 
-# OLE DB Source 
+### TargetField: contains the output field name and will be assigned the history of transformations back to the corresponding sourceField 
+
+### OLE DB Source 
 The component with contactInfo = "OLE DB Source;Microsoft Corporation;...".
 Loop through the nodes properties/property to find the one where the attribute name="SqlCommand".  
 The text of the node contains the SQL query.
+- parse the sourcefields from the Select statement of the query
 
 Loop through the nodes outputs/output to find the one where the attribute name = "OLE DB Source Output"
 
-# Transformations
-## Lookup 
+Loop through the nodes externalMetadataColumns/externalMetadataColumn.
+- get the name of the field
+- match it to a source Field 
+- create a FieldMapping object 
+- set sourceField and Metadata name   
+
+### Lookup: transformation that contains the following objects:
+- SQL 
 
